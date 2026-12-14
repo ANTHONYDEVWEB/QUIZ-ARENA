@@ -18,6 +18,7 @@ use App\Controller\AuthController;
 use App\Controller\CategorieController;
 use App\Controller\DashboardController;
 use App\Controller\HomeController;
+use App\Controller\QuizController;
 use App\Core\Router;
 
 /** @var Router $router */
@@ -48,7 +49,17 @@ $router->post('/deconnexion', [AuthController::class, 'deconnexion']);
 $router->get('/tableau-de-bord', [DashboardController::class, 'index']);
 
 // ---------------------------------------------------------------------
+//  Moteur de quiz
+//  Toute action qui modifie quelque chose passe en POST :
+//  recharger la page ne rejoue donc jamais une réponse.
+// ---------------------------------------------------------------------
+$router->get('/quiz/{id}', [QuizController::class, 'jouer']);
+$router->post('/quiz/{id}/repondre', [QuizController::class, 'repondre']);
+$router->post('/quiz/{id}/suivant', [QuizController::class, 'suivant']);
+
+$router->get('/resultat/{id}', [QuizController::class, 'resultat']);
+
+// ---------------------------------------------------------------------
 //  À venir :
-//    $router->get('/quiz/{id}',   [QuizController::class, 'show']);
-//    $router->get('/classement',  [LeaderboardController::class, 'index']);
+//    $router->get('/classement', [LeaderboardController::class, 'index']);
 // ---------------------------------------------------------------------
