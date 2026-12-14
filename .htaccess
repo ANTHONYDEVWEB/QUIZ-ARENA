@@ -1,0 +1,53 @@
+# =====================================================================
+#  Quiz Arena — .htaccess (racine du projet)
+# ---------------------------------------------------------------------
+#  Rôle : Apache est le serveur web. Ce fichier lui donne des règles.
+#  Nécessite mod_rewrite (activé par défaut sous WAMP).
+# ---------------------------------------------------------------------
+#  ATTENTION : ce fichier n'est lu que si Apache a AllowOverride All
+#  sur le dossier www. C'est le réglage par défaut de WAMP :
+#      <Directory "c:/wamp64/www/">
+#          AllowOverride All
+#      </Directory>
+# =====================================================================
+
+# On n'affiche jamais le contenu d'un dossier (pas de listing).
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # -----------------------------------------------------------------
+    #  1. BLOCAGE DES DOSSIERS SENSIBLES
+    #  Sans cette règle, http://localhost/quiz-arena/config/config.php
+    #  afficherait ton mot de passe MySQL en clair dans le navigateur.
+    #  [F] = Forbidden (403). [L] = on s'arrête là.
+    # -----------------------------------------------------------------
+    RewriteRule ^(src|config|sql|storage)/ - [F,L]
+
+    # Fichiers sensibles à la racine
+    RewriteRule ^\.(git|gitignore|env) - [F,L]
+    RewriteRule ^(README\.md|composer\.(json|lock))$ - [F,L]
+
+    # -----------------------------------------------------------------
+    #  2. FICHIERS RÉELS : on les sert directement.
+    #  Les images et le CSS doivent passer sans être réécrits.
+    # -----------------------------------------------------------------
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # -----------------------------------------------------------------
+    #  3. TOUT LE RESTE passe par le contrôleur frontal (index.php).
+    #  C'est ce qui permet les URL propres : /quiz-arena/categories
+    #  au lieu de /quiz-arena/index.php?page=categories
+    # -----------------------------------------------------------------
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# En-têtes de sécurité (actifs si mod_headers est disponible)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

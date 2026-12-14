@@ -1,0 +1,45 @@
+# =====================================================================
+#  Quiz Arena — .gitignore
+#  Fichiers que Git doit IGNORER : ils ne partiront jamais sur GitHub.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+#  SECRETS (le plus important)
+#  config.php contient l'utilisateur et le mot de passe MySQL.
+#  Sur un dépôt public, c'est une faute éliminatoire.
+# ---------------------------------------------------------------------
+/config/config.php
+.env
+.env.local
+
+# ---------------------------------------------------------------------
+#  DÉPENDANCES
+# ---------------------------------------------------------------------
+/vendor/
+/node_modules/
+
+# ---------------------------------------------------------------------
+#  SAUVEGARDES DE BASE (un dump peut contenir des hashs de mots de passe)
+# ---------------------------------------------------------------------
+*.sql.gz
+*.dump
+/backups/
+
+# ---------------------------------------------------------------------
+#  SYSTÈME & ÉDITEUR
+# ---------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# ---------------------------------------------------------------------
+#  VS CODE : on versionne les réglages d'équipe, pas les fichiers perso.
+# ---------------------------------------------------------------------
+.vscode/settings.json
+.vscode/*.local.json
+
+# ---------------------------------------------------------------------
+#  NOTE : les scripts de sql/ sont VOLONTAIREMENT versionnés.
+#  Ce sont des livrables : le jury doit pouvoir recréer la base.
+# ---------------------------------------------------------------------

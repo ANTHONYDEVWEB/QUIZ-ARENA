@@ -1,0 +1,206 @@
+/* =====================================================================
+   QUIZ ARENA — composants complémentaires
+   ---------------------------------------------------------------------
+   Chargé APRÈS style.css : alertes, formulaires, tableau de bord.
+   Aucune couleur en dur : tout vient de design-system.css.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   ALERTES (messages flash)
+   --------------------------------------------------------------------- */
+.alert {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.alert-danger {
+    border-color: rgba(255, 92, 122, 0.45);
+    background: rgba(255, 92, 122, 0.10);
+    color: #FFD7DE;
+}
+
+.alert-success {
+    border-color: rgba(52, 211, 153, 0.45);
+    background: rgba(52, 211, 153, 0.10);
+    color: #C9F7E4;
+}
+
+.alert-info {
+    border-color: rgba(45, 226, 197, 0.40);
+    background: rgba(45, 226, 197, 0.08);
+    color: #C6FFF5;
+}
+
+.flash-zone {
+    padding-top: var(--space-4);
+    display: grid;
+    gap: var(--space-2);
+}
+
+/* ---------------------------------------------------------------------
+   FORMULAIRES
+   --------------------------------------------------------------------- */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.field label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.field input {
+    padding: 0.75rem 1rem;
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    color: var(--text);
+    transition: border-color var(--dur-fast) var(--ease),
+                box-shadow var(--dur-fast) var(--ease);
+}
+
+.field input::placeholder {
+    color: var(--muted);
+}
+
+.field input:focus {
+    outline: none;
+    border-color: var(--violet);
+    box-shadow: 0 0 0 3px var(--violet-soft);
+}
+
+.field .hint {
+    font-size: 0.8125rem;
+    color: var(--muted);
+}
+
+.field .error {
+    font-size: 0.8125rem;
+    color: var(--danger);
+}
+
+.field input[aria-invalid="true"] {
+    border-color: var(--danger);
+}
+
+/* ---------------------------------------------------------------------
+   CARTE D'AUTHENTIFICATION (connexion / inscription)
+   --------------------------------------------------------------------- */
+.auth-card {
+    max-width: 440px;
+    margin: var(--space-8) auto;
+    padding: var(--space-6);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 30px 80px -50px var(--violet);
+}
+
+.auth-card h1 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-2);
+}
+
+.auth-card .auth-sub {
+    color: var(--muted);
+    margin-bottom: var(--space-5);
+    font-size: 0.9375rem;
+}
+
+.auth-card .btn {
+    width: 100%;
+}
+
+.auth-card .alert {
+    margin-bottom: var(--space-4);
+}
+
+.auth-alt {
+    margin-top: var(--space-4);
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+.auth-alt a {
+    color: var(--violet-light);
+    font-weight: 600;
+}
+
+.auth-alt a:hover {
+    text-decoration: underline;
+}
+
+/* Formulaire de déconnexion dans l'en-tête : doit rester en ligne */
+.logout-form {
+    display: inline;
+    margin: 0;
+}
+
+/* ---------------------------------------------------------------------
+   TABLEAU DE BORD
+   --------------------------------------------------------------------- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.stat-card {
+    padding: var(--space-5);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--dur-base) var(--ease),
+                transform var(--dur-base) var(--ease);
+}
+
+.stat-card:hover {
+    border-color: var(--violet);
+    transform: translateY(-2px);
+}
+
+.stat-card dt {
+    color: var(--muted);
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: var(--space-2);
+}
+
+.stat-card dd {
+    font-family: var(--font-title);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(180deg, var(--text) 30%, var(--violet-light) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.stat-unit {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+@media (max-width: 480px) {
+    .dashboard-actions .btn {
+        width: 100%;
+    }
+}
