@@ -7,13 +7,15 @@
  *  Une ligne = une URL + une action.
  *  C'est le seul fichier à modifier pour ajouter une page.
  *
- *  Forme : $router->get('/chemin', [NomDeClasse::class, 'methode']);
+ *  Forme avec paramètre : '/categories/{slug}'
+ *    -> le segment est transmis à la méthode du contrôleur
  * =====================================================================
  */
 
 declare(strict_types=1);
 
 use App\Controller\AuthController;
+use App\Controller\CategorieController;
 use App\Controller\DashboardController;
 use App\Controller\HomeController;
 use App\Core\Router;
@@ -25,11 +27,12 @@ use App\Core\Router;
 // ---------------------------------------------------------------------
 $router->get('/', [HomeController::class, 'index']);
 
+$router->get('/categories', [CategorieController::class, 'index']);
+$router->get('/categories/{slug}', [CategorieController::class, 'show']);
+
 // ---------------------------------------------------------------------
 //  Authentification
-//  Règle : les formulaires s'affichent en GET, les traitements en POST.
-//  Un traitement en GET se rejoue au rafraîchissement et peut être
-//  déclenché par un simple lien depuis un autre site.
+//  Les formulaires s'affichent en GET, les traitements en POST.
 // ---------------------------------------------------------------------
 $router->get('/inscription', [AuthController::class, 'inscriptionForm']);
 $router->post('/inscription', [AuthController::class, 'inscription']);
@@ -46,7 +49,6 @@ $router->get('/tableau-de-bord', [DashboardController::class, 'index']);
 
 // ---------------------------------------------------------------------
 //  À venir :
-//    $router->get('/categories',   [CategorieController::class, 'index']);
-//    $router->get('/classement',   [LeaderboardController::class, 'index']);
-//    $router->get('/quiz/{slug}',  [QuizController::class, 'show']);
+//    $router->get('/quiz/{id}',   [QuizController::class, 'show']);
+//    $router->get('/classement',  [LeaderboardController::class, 'index']);
 // ---------------------------------------------------------------------

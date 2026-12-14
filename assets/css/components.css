@@ -1,8 +1,8 @@
 /* =====================================================================
    QUIZ ARENA — composants complémentaires
    ---------------------------------------------------------------------
-   Chargé APRÈS style.css : alertes, formulaires, tableau de bord.
-   Aucune couleur en dur : tout vient de design-system.css.
+   Chargé APRÈS style.css : alertes, formulaires, tableau de bord,
+   listes de quiz. Aucune couleur en dur : tout vient de design-system.css.
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
@@ -91,7 +91,7 @@
 }
 
 /* ---------------------------------------------------------------------
-   CARTE D'AUTHENTIFICATION (connexion / inscription)
+   CARTE D'AUTHENTIFICATION
    --------------------------------------------------------------------- */
 .auth-card {
     max-width: 440px;
@@ -138,7 +138,6 @@
     text-decoration: underline;
 }
 
-/* Formulaire de déconnexion dans l'en-tête : doit rester en ligne */
 .logout-form {
     display: inline;
     margin: 0;
@@ -199,8 +198,135 @@
     margin-bottom: var(--space-5);
 }
 
+/* ---------------------------------------------------------------------
+   FIL D'ARIANE
+   --------------------------------------------------------------------- */
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+.breadcrumb a {
+    color: var(--violet-light);
+    transition: color var(--dur-fast) var(--ease);
+}
+
+.breadcrumb a:hover {
+    color: var(--turquoise);
+}
+
+/* ---------------------------------------------------------------------
+   LISTE DES QUIZ D'UNE CATÉGORIE
+   --------------------------------------------------------------------- */
+.category-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.category-kicker .category-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cat);
+    box-shadow: 0 0 10px var(--cat);
+}
+
+.quiz-grid {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.quiz-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+    padding: var(--space-5);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    animation: card-in 500ms var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+    transition:
+        border-color var(--dur-base) var(--ease),
+        transform var(--dur-base) var(--ease),
+        box-shadow var(--dur-base) var(--ease);
+}
+
+.quiz-card:hover,
+.quiz-card:focus-visible {
+    border-color: var(--violet);
+    transform: translateX(4px);
+    box-shadow: -4px 0 0 0 var(--violet), 0 16px 40px -28px var(--violet);
+}
+
+.quiz-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 220px;
+    flex: 1 1 260px;
+}
+
+.quiz-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text);
+}
+
+.quiz-desc {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.quiz-side {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.quiz-meta {
+    color: var(--muted);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+}
+
+/* Badge de difficulté : couleur ET texte (jamais la couleur seule) */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border: 1px solid var(--badge);
+    border-radius: var(--radius-pill);
+    color: var(--badge);
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------------------- */
 @media (max-width: 480px) {
     .dashboard-actions .btn {
         width: 100%;
+    }
+
+    .quiz-card {
+        align-items: flex-start;
+    }
+
+    .quiz-side {
+        width: 100%;
+        justify-content: space-between;
     }
 }
