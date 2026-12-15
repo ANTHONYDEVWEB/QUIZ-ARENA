@@ -67,7 +67,7 @@ Authentification par pseudo et mot de passe haché, moteur de quiz chronométré
 - [x] Écran de correction avec explication par question
 - [x] Classement global et par quiz
 - [ ] Back-office d'administration des questions
-- [ ] Accessibilité (contrastes AA, navigation clavier, `prefers-reduced-motion`)
+- [x] Accessibilité (contrastes AA, navigation clavier, `prefers-reduced-motion`)
 
 ---
 
@@ -202,7 +202,7 @@ Modèle en 3e forme normale, moteur InnoDB, encodage `utf8mb4`.
 | 4 | Authentification et sessions | ✅ |
 | 5 | Moteur de quiz et calcul des scores | ✅ |
 | 6 | Classement et tableau de bord | ✅ |
-| 7 | Accessibilité, finition, documentation de soutenance | ⏳ |
+| 7 | Accessibilité, finition, documentation de soutenance | ✅ |
 
 ---
 

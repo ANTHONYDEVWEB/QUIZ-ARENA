@@ -1,0 +1,220 @@
+/* =====================================================================
+   QUIZ ARENA — responsive.css
+   ---------------------------------------------------------------------
+   Chargé EN DERNIER : ces règles corrigent les derniers détails.
+
+   POURQUOI UN FICHIER SÉPARÉ ?
+   Pour ne pas disperser les correctifs dans 5 feuilles de style.
+   Tout ce qui concerne l'adaptation aux écrans est ici, et nulle part
+   ailleurs. En cas de doute sur un comportement mobile, on regarde ici.
+
+   PÉRIMÈTRE TESTÉ : 320 px (petit téléphone), 375 px (iPhone),
+   768 px (tablette), 1024 px et + .
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. CIBLES TACTILES
+   Un doigt n'est pas un curseur : 44 px de haut minimum (WCAG 2.5.5).
+   --------------------------------------------------------------------- */
+.btn {
+    min-height: 44px;
+}
+
+.btn-lg {
+    min-height: 52px;
+}
+
+.option {
+    min-height: 56px;
+}
+
+/* ---------------------------------------------------------------------
+   2. iOS : un champ sous 16 px déclenche un zoom automatique
+   (et le zoom reste bloqué, la page « saute »). On force 16 px.
+   --------------------------------------------------------------------- */
+.field input {
+    font-size: 16px;
+}
+
+/* ---------------------------------------------------------------------
+   3. MOTS LONGS
+   Un pseudo de 20 caractères sans espace peut élargir sa colonne et
+   créer un débordement. On autorise la coupure.
+   --------------------------------------------------------------------- */
+.podium-name,
+.quiz-title,
+.recap td,
+.my-rank,
+.brand-text,
+.stat-card dd {
+    overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------------
+   4. TABLEAUX
+   Le tableau garde une largeur lisible et défile DANS son conteneur,
+   jamais la page entière. -webkit-overflow-scrolling : défilement
+   fluide sur iOS.
+   --------------------------------------------------------------------- */
+.table-wrap {
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+}
+
+.recap {
+    min-width: 520px;
+}
+
+.recap th,
+.recap td {
+    white-space: normal;
+}
+
+/* ---------------------------------------------------------------------
+   5. NAVIGATION HORIZONTALE
+   Sur mobile, le menu défile si nécessaire, sans barre visible.
+   --------------------------------------------------------------------- */
+.main-nav {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.main-nav::-webkit-scrollbar {
+    display: none;
+}
+
+/* ---------------------------------------------------------------------
+   6. PETITS TÉLÉPHONES (≤ 420 px)
+   --------------------------------------------------------------------- */
+@media (max-width: 420px) {
+    .header-inner {
+        gap: var(--space-2);
+    }
+
+    .brand-text {
+        font-size: 1rem;
+    }
+
+    .header-actions .btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    .main-nav {
+        gap: var(--space-3);
+        font-size: 0.8125rem;
+    }
+
+    .hero-title {
+        font-size: 1.875rem;
+    }
+
+    .section-head h2 {
+        font-size: 1.375rem;
+    }
+}
+
+/* ---------------------------------------------------------------------
+   7. PODIUM SUR TRÈS PETIT ÉCRAN (≤ 400 px)
+   Trois cartes côte à côte : on réduit tout pour qu'elles tiennent.
+   --------------------------------------------------------------------- */
+@media (max-width: 400px) {
+    .podium {
+        gap: 6px;
+    }
+
+    .podium-place {
+        padding: var(--space-3) 6px;
+    }
+
+    .podium-1 { height: 152px; }
+    .podium-2 { height: 128px; }
+    .podium-3 { height: 114px; }
+
+    .podium-rank {
+        width: 28px;
+        height: 28px;
+        font-size: 0.875rem;
+    }
+
+    .podium-name {
+        font-size: 0.8125rem;
+    }
+
+    .podium-score {
+        font-size: 0.75rem;
+    }
+
+    .podium-detail {
+        display: none;
+    }
+}
+
+/* ---------------------------------------------------------------------
+   8. GRAPHIQUE ET RÉSULTAT SUR MOBILE
+   --------------------------------------------------------------------- */
+@media (max-width: 400px) {
+    .chart {
+        padding: var(--space-4) var(--space-3);
+    }
+
+    .chart-bars {
+        height: 96px;
+        gap: 3px;
+    }
+
+    .chart-label {
+        font-size: 0.625rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .result-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .score-value {
+        font-size: 3rem;
+    }
+
+    .dashboard-actions .btn {
+        width: 100%;
+    }
+}
+
+/* ---------------------------------------------------------------------
+   9. ÉCRAN DE JEU SUR MOBILE
+   L'option doit rester facile à toucher, et le bouton « Suivant »
+   occuper toute la largeur.
+   --------------------------------------------------------------------- */
+@media (max-width: 560px) {
+    .option {
+        padding: var(--space-3);
+    }
+
+    .option input[type="radio"] {
+        width: 20px;
+        height: 20px;
+    }
+
+    .quiz-section form > .btn,
+    .quiz-section .btn-lg {
+        width: 100%;
+    }
+
+    .quiz-question {
+        font-size: 1.125rem;
+    }
+}
+
+/* ---------------------------------------------------------------------
+   10. FIL D'ARIANE
+   Sur mobile, on autorise le retour à la ligne plutôt que le débordement.
+   --------------------------------------------------------------------- */
+@media (max-width: 560px) {
+    .breadcrumb {
+        flex-wrap: wrap;
+        font-size: 0.8125rem;
+    }
+}

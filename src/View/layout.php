@@ -39,6 +39,8 @@ $flashes = Session::prendreFlashes();
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/components.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/quiz.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/classement.css">
+    <!-- responsive.css EN DERNIER : il corrige les derniers détails d'écran -->
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/responsive.css">
 </head>
 <body>
     <!-- Lien d'évitement : premier élément focusable au clavier (WCAG 2.4.1) -->
