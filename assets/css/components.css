@@ -330,3 +330,90 @@
         justify-content: space-between;
     }
 }
+
+/* ---------------------------------------------------------------------
+   ADMINISTRATION
+   --------------------------------------------------------------------- */
+
+/* Boutons compacts pour les tableaux (une action par ligne) */
+.btn-sm {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8125rem;
+    min-height: 36px;
+}
+
+/* Bouton destructif : discret au repos, rouge au survol */
+.btn-danger {
+    background: transparent;
+    color: var(--danger);
+    border-color: rgba(255, 92, 122, 0.45);
+}
+
+.btn-danger:hover {
+    background: rgba(255, 92, 122, 0.12);
+    border-color: var(--danger);
+}
+
+.admin-table {
+    min-width: 780px;
+}
+
+.admin-table td {
+    vertical-align: middle;
+}
+
+/* Les formulaires restent « inline » : le <td> garde son rôle de cellule */
+.admin-actions {
+    white-space: nowrap;
+}
+
+.admin-actions form {
+    display: inline-block;
+    margin: 0 4px 4px 0;
+}
+
+/* Bloc repliable « Réinitialiser » : aucun JavaScript nécessaire */
+.admin-details {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.admin-details summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 0.375rem 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--violet-light);
+}
+
+.admin-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.admin-details summary:hover {
+    text-decoration: underline;
+}
+
+.admin-inline-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.admin-inline-form input {
+    min-width: 170px;
+    padding: 0.375rem 0.5rem;
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 0.875rem;
+}
+
+.admin-inline-form input:focus {
+    outline: none;
+    border-color: var(--violet);
+    box-shadow: 0 0 0 3px var(--violet-soft);
+}

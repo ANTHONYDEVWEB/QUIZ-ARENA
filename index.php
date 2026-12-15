@@ -112,4 +112,30 @@ if (BASE_URL !== '' && str_starts_with($uri, BASE_URL)) {
     $uri = substr($uri, strlen(BASE_URL));
 }
 
-$router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $uri === '' ? '/' : $uri);
+// ---------------------------------------------------------------------
+//  7. Exécution protégée
+//  Sans ce filet, une exception non interceptée afficherait un message
+//  PHP brut : chemin du fichier, requête SQL, identifiants parfois.
+//  En production (debug = false), on renvoie une page neutre et on
+//  garde le détail technique dans les journaux du serveur.
+// ---------------------------------------------------------------------
+try {
+    $router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $uri === '' ? '/' : $uri);
+} catch (Throwable $e) {
+    error_log(sprintf(
+        '[QuizArena] %s dans %s ligne %d',
+        $e->getMessage(),
+        $e->getFile(),
+        $e->getLine()
+    ));
+
+    http_response_code(500);
+
+    if (($config['app']['debug'] ?? false) === true) {
+        echo '<pre style="padding:16px;background:#111;color:#f66;overflow:auto">'
+            . htmlspecialchars((string) $e, ENT_QUOTES, 'UTF-8')
+            . '</pre>';
+    } else {
+        \App\Core\View::render('500', ['title' => 'Erreur serveur']);
+    }
+}

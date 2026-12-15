@@ -34,7 +34,30 @@ Authentification par pseudo et mot de passe haché, moteur de quiz chronométré
 | Classement | Meilleurs scores, rang du joueur connecté |
 | Connexion / Inscription | Compte par pseudo, mot de passe haché |
 
-*(captures d'écran à ajouter)*
+### Captures d'écran
+
+> 📸 **À faire une fois** : crée un dossier `docs/` à la racine du projet,
+> enregistre tes captures sous les noms ci-dessous, puis commit.
+> Elles s'afficheront automatiquement ici.
+
+| Écran | Fichier attendu |
+|---|---|
+| Accueil | `docs/01-accueil.png` |
+| Catégories | `docs/02-categories.png` |
+| Écran de jeu (question + options) | `docs/03-quiz.png` |
+| Résultat + graphique | `docs/04-resultat.png` |
+| Classement + podium | `docs/05-classement.png` |
+| Administration | `docs/06-admin.png` |
+
+Une fois les fichiers ajoutés, remplace cette liste par les images :
+
+```
+![Accueil](docs/01-accueil.png)
+![Classement](docs/05-classement.png)
+```
+
+> 💡 Un recruteur regarde les images **avant** le code : c'est la première
+> chose qui donne envie de lire le reste.
 
 ---
 
@@ -66,7 +89,7 @@ Authentification par pseudo et mot de passe haché, moteur de quiz chronométré
 - [x] Moteur de quiz : tirage aléatoire, chrono, calcul du score
 - [x] Écran de correction avec explication par question
 - [x] Classement global et par quiz
-- [ ] Back-office d'administration des questions
+- [x] Espace administrateur (comptes, rôles, mots de passe)
 - [x] Accessibilité (contrastes AA, navigation clavier, `prefers-reduced-motion`)
 
 ---

@@ -14,6 +14,7 @@
 
 declare(strict_types=1);
 
+use App\Controller\AdminController;
 use App\Controller\AuthController;
 use App\Controller\CategorieController;
 use App\Controller\DashboardController;
@@ -62,3 +63,11 @@ $router->post('/quiz/{id}/repondre', [QuizController::class, 'repondre']);
 $router->post('/quiz/{id}/suivant', [QuizController::class, 'suivant']);
 
 $router->get('/resultat/{id}', [QuizController::class, 'resultat']);
+
+// ---------------------------------------------------------------------
+//  Administration (rôle 'admin' obligatoire)
+// ---------------------------------------------------------------------
+$router->get('/admin', [AdminController::class, 'index']);
+$router->post('/admin/utilisateur/{id}/role', [AdminController::class, 'changerRole']);
+$router->post('/admin/utilisateur/{id}/mot-de-passe', [AdminController::class, 'reinitialiserMotDePasse']);
+$router->post('/admin/utilisateur/{id}/supprimer', [AdminController::class, 'supprimer']);

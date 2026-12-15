@@ -53,14 +53,42 @@ $flashes = Session::prendreFlashes();
                 <span class="brand-text">Quiz<span class="brand-accent">Arena</span></span>
             </a>
 
+            <?php
+            // Lien actif calculé à partir de l'URL courante : plus de
+            // "is-active" codé en dur qui resterait sur Accueil partout.
+            $chemin = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '/';
+
+            if (BASE_URL !== '' && str_starts_with($chemin, BASE_URL)) {
+                $chemin = substr($chemin, strlen(BASE_URL));
+            }
+
+            $chemin = '/' . trim($chemin, '/');
+
+            $actif = static function (string $prefixe) use ($chemin): string {
+                if ($prefixe === '/') {
+                    return $chemin === '/' ? 'is-active' : '';
+                }
+
+                return str_starts_with($chemin, $prefixe) ? 'is-active' : '';
+            };
+            ?>
             <nav class="main-nav" aria-label="Navigation principale">
-                <a href="<?= BASE_URL ?>/" class="is-active">Accueil</a>
-                <a href="<?= BASE_URL ?>/categories">Catégories</a>
-                <a href="<?= BASE_URL ?>/classement">Classement</a>
+                <a href="<?= BASE_URL ?>/" class="<?= $actif('/') ?>">Accueil</a>
+                <a href="<?= BASE_URL ?>/categories" class="<?= $actif('/categories') ?>">Catégories</a>
+                <a href="<?= BASE_URL ?>/classement" class="<?= $actif('/classement') ?>">Classement</a>
             </nav>
 
             <div class="header-actions">
                 <?php if (Auth::estConnecte()): ?>
+                    <?php
+                    // Le rôle est relu en base : si on retire les droits à
+                    // quelqu'un, le lien disparaît immédiatement.
+                    $monId    = Auth::utilisateurId();
+                    $estAdmin = $monId !== null && \App\Model\Administration::estAdmin($monId);
+                    ?>
+                    <?php if ($estAdmin): ?>
+                        <a class="btn btn-ghost" href="<?= BASE_URL ?>/admin">Admin</a>
+                    <?php endif; ?>
                     <a class="btn btn-ghost" href="<?= BASE_URL ?>/tableau-de-bord">
                         <?= View::e((string) Auth::pseudo()) ?>
                     </a>

@@ -99,6 +99,9 @@ if ($pourcent >= 80) {
             <a class="btn btn-primary" href="<?= BASE_URL ?>/quiz/<?= (int) $partie['id_quiz'] ?>">
                 Rejouer ce quiz
             </a>
+            <a class="btn btn-secondary" href="<?= BASE_URL ?>/classement/quiz/<?= (int) $partie['id_quiz'] ?>">
+                Classement de ce quiz
+            </a>
             <a class="btn btn-secondary" href="<?= BASE_URL ?>/categories">Autres quiz</a>
             <a class="btn btn-ghost" href="<?= BASE_URL ?>/tableau-de-bord">Mon tableau de bord</a>
         </div>
