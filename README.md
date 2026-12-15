@@ -63,9 +63,9 @@ Authentification par pseudo et mot de passe haché, moteur de quiz chronométré
 - [x] Connexion PDO sécurisée et page de diagnostic
 - [x] Inscription et connexion (`password_hash` / `password_verify`)
 - [ ] Sessions sécurisées et jeton CSRF
-- [ ] Moteur de quiz : tirage aléatoire, chrono, calcul du score
-- [ ] Écran de correction avec explication par question
-- [ ] Classement global et par quiz
+- [x] Moteur de quiz : tirage aléatoire, chrono, calcul du score
+- [x] Écran de correction avec explication par question
+- [x] Classement global et par quiz
 - [ ] Back-office d'administration des questions
 - [ ] Accessibilité (contrastes AA, navigation clavier, `prefers-reduced-motion`)
 
@@ -200,8 +200,8 @@ Modèle en 3e forme normale, moteur InnoDB, encodage `utf8mb4`.
 | 2 | Base de données : schéma, contraintes, jeu de données | ✅ |
 | 3 | Connexion PHP ↔ MySQL et diagnostic | ✅ |
 | 4 | Authentification et sessions | ✅ |
-| 5 | Moteur de quiz et calcul des scores | ⏳ |
-| 6 | Classement et tableau de bord | ⏳ |
+| 5 | Moteur de quiz et calcul des scores | ✅ |
+| 6 | Classement et tableau de bord | ✅ |
 | 7 | Accessibilité, finition, documentation de soutenance | ⏳ |
 
 ---

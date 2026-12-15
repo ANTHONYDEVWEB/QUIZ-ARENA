@@ -1,0 +1,143 @@
+/* =====================================================================
+   QUIZ ARENA — classement.css
+   ---------------------------------------------------------------------
+   Podium et tableau de classement. Aucune couleur en dur.
+   ===================================================================== */
+
+.section-head--mt {
+    margin-top: var(--space-8);
+}
+
+/* ---------------------------------------------------------------------
+   PODIUM
+   --------------------------------------------------------------------- */
+.podium {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-block: var(--space-6) var(--space-5);
+    padding: 0;
+    list-style: none;
+}
+
+.podium-place {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-1);
+    flex: 1 1 0;
+    max-width: 220px;
+    padding: var(--space-5) var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    animation: podium-in 600ms var(--ease) both;
+}
+
+/* Ordre visuel : 2e à gauche, 1er au centre, 3e à droite */
+.podium-1 { order: 2; height: 190px; border-color: #FBBF24; box-shadow: 0 18px 50px -30px #FBBF24; }
+.podium-2 { order: 1; height: 150px; border-color: #A7AFC4; }
+.podium-3 { order: 3; height: 130px; border-color: #CC9444; }
+
+@keyframes podium-in {
+    from { opacity: 0; transform: translate3d(0, 24px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.podium-rank {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-family: var(--font-title);
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--bg);
+}
+
+.podium-1 .podium-rank { background: #FBBF24; }
+.podium-2 .podium-rank { background: #A7AFC4; }
+.podium-3 .podium-rank { background: #CC9444; }
+
+.podium-name {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    word-break: break-word;
+}
+
+.podium-score {
+    color: var(--turquoise);
+    font-weight: 700;
+    font-size: 0.9375rem;
+}
+
+.podium-detail {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+/* ---------------------------------------------------------------------
+   MA POSITION
+   --------------------------------------------------------------------- */
+.my-rank {
+    margin-bottom: var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--violet);
+    border-radius: var(--radius-md);
+    background: var(--violet-soft);
+    font-size: 0.9375rem;
+}
+
+/* ---------------------------------------------------------------------
+   TABLEAU
+   --------------------------------------------------------------------- */
+.rank-table .rank-cell {
+    font-family: var(--font-title);
+    font-weight: 700;
+    color: var(--muted);
+    width: 70px;
+}
+
+.rank-table tbody tr.is-me {
+    background: var(--violet-soft);
+}
+
+.rank-table tbody tr.is-me td {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* La première ligne du tableau (1er du classement) */
+.rank-table tbody tr:first-child .rank-cell {
+    color: #FBBF24;
+}
+
+/* ---------------------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------------------- */
+@media (max-width: 560px) {
+    .podium {
+        gap: var(--space-2);
+    }
+
+    .podium-place {
+        padding: var(--space-4) var(--space-2);
+    }
+
+    .podium-1 { height: 165px; }
+    .podium-2 { height: 135px; }
+    .podium-3 { height: 120px; }
+
+    .podium-name {
+        font-size: 0.875rem;
+    }
+
+    .podium-score {
+        font-size: 0.8125rem;
+    }
+}

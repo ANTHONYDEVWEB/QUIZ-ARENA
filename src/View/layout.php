@@ -38,6 +38,7 @@ $flashes = Session::prendreFlashes();
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/components.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/quiz.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/classement.css">
 </head>
 <body>
     <!-- Lien d'évitement : premier élément focusable au clavier (WCAG 2.4.1) -->

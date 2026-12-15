@@ -18,6 +18,7 @@ use App\Controller\AuthController;
 use App\Controller\CategorieController;
 use App\Controller\DashboardController;
 use App\Controller\HomeController;
+use App\Controller\LeaderboardController;
 use App\Controller\QuizController;
 use App\Core\Router;
 
@@ -30,6 +31,9 @@ $router->get('/', [HomeController::class, 'index']);
 
 $router->get('/categories', [CategorieController::class, 'index']);
 $router->get('/categories/{slug}', [CategorieController::class, 'show']);
+
+$router->get('/classement', [LeaderboardController::class, 'index']);
+$router->get('/classement/quiz/{id}', [LeaderboardController::class, 'parQuiz']);
 
 // ---------------------------------------------------------------------
 //  Authentification
@@ -58,8 +62,3 @@ $router->post('/quiz/{id}/repondre', [QuizController::class, 'repondre']);
 $router->post('/quiz/{id}/suivant', [QuizController::class, 'suivant']);
 
 $router->get('/resultat/{id}', [QuizController::class, 'resultat']);
-
-// ---------------------------------------------------------------------
-//  À venir :
-//    $router->get('/classement', [LeaderboardController::class, 'index']);
-// ---------------------------------------------------------------------
