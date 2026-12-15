@@ -36,15 +36,16 @@ JavaScript/statiques. Il faut du **PHP** et **MySQL**.
 3. Importe **dans cet ordre**, depuis le dossier `sql/` :
 
 ```
-01_schema_quiz_arena.sql      ← ⚠️ contient DROP TABLE : base neuve uniquement
-02_donnees_quiz_arena.sql
-04_table_reponse.sql
-05_role_admin.sql
+01_schema_quiz_arena.sql      ← les 6 tables, contraintes et index
+02_donnees_quiz_arena.sql     ← 10 catégories, 50 quiz, 500 questions, comptes de démo
 ```
 
-> ⚠️ Si tu pars de **tes** données (500 questions), n'importe que
-> `04_table_reponse.sql` et `05_role_admin.sql`, puis importe ton propre export SQL
-> (attention à l'ordre : la structure d'abord, les données ensuite).
+C'est tout. La table `reponse` et la colonne `role` sont **déjà intégrées** dans le `01`
+(les fichiers `04` et `05` ne servent qu'à faire évoluer une base déjà remplie).
+
+> ⚠️ `01_schema_quiz_arena.sql` commence par `DROP TABLE` : **base neuve uniquement**.
+> Si tu veux repartir de **tes propres données**, importe seulement le `01`, puis
+> ton propre export de données par-dessus.
 
 ---
 

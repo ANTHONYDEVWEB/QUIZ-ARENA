@@ -1,15 +1,42 @@
 # Dossier sql/
 
-## `03_requetes_quiz_arena.sql`
-Bibliothèque des requêtes de l'application (lecture, classement, contrôles
-qualité). Fichier **de référence** : on y copie les requêtes dans les modèles
-PHP. Il contient des `INSERT`/`UPDATE` d'exemple, ne pas l'exécuter en entier.
+Ordre d'import à respecter.
 
-## Scripts du modèle v2 (non inclus ici)
-`01_schema_quiz_arena.sql` et `02_donnees_quiz_arena.sql` ont été livrés
-séparément. Ils créent le modèle cible (8 tables : categorie, difficulte,
-utilisateur, quiz, question, proposition, partie, reponse).
+## 🆕 Installation sur une base VIDE
 
-> ⚠️ **NE PAS LES EXÉCUTER sur la base actuelle** : `01_schema` commence par
-> `DROP TABLE` et effacerait les 500 questions déjà saisies.
-> La migration vers ce modèle se fera par un script dédié, sans perte de données.
+```
+1. 01_schema_quiz_arena.sql   → les 6 tables, contraintes et index
+2. 02_donnees_quiz_arena.sql  → 10 catégories, 50 quiz, 500 questions,
+                                 2000 propositions, 4 comptes de démo
+```
+
+C'est tout. Les fichiers `04` et `05` sont **déjà intégrés** dans le `01`.
+
+## 🔄 Migration d'une base EXISTANTE (déjà remplie)
+
+À n'exécuter que si tu as déjà des données et que tu ne veux pas les perdre :
+
+```
+1. 04_table_reponse.sql   → ajoute la table `reponse`
+2. 05_role_admin.sql      → ajoute la colonne `role` et promeut un admin
+```
+
+> ⚠️ `01_schema_quiz_arena.sql` commence par `DROP TABLE` : **ne l'exécute
+> jamais** sur une base contenant de vraies données.
+
+## 📖 03_requetes_quiz_arena.sql
+
+Bibliothèque de requêtes commentées (lecture, classement, contrôles qualité).
+Fichier **de référence** : on y copie les requêtes dans les modèles PHP.
+Il contient des `INSERT`/`UPDATE` d'exemple, ne pas l'exécuter en entier.
+
+## 👤 Comptes de démonstration
+
+| Pseudo | Rôle | Mot de passe |
+|---|---|---|
+| alex | admin | `demo1234` |
+| samia | joueur | `demo1234` |
+| noah | joueur | `demo1234` |
+| lina | joueur | `demo1234` |
+
+**À changer avant toute mise en ligne.**
