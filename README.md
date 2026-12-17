@@ -36,25 +36,23 @@ Authentification par pseudo et mot de passe haché, moteur de quiz chronométré
 
 ### Captures d'écran
 
-> 📸 **À faire une fois** : crée un dossier `docs/` à la racine du projet,
-> enregistre tes captures sous les noms ci-dessous, puis commit.
-> Elles s'afficheront automatiquement ici.
+#### Accueil
+![Page d'accueil](docs/01-accueil.png)
 
-| Écran | Fichier attendu |
-|---|---|
-| Accueil | `docs/01-accueil.png` |
-| Catégories | `docs/02-categories.png` |
-| Écran de jeu (question + options) | `docs/03-quiz.png` |
-| Résultat + graphique | `docs/04-resultat.png` |
-| Classement + podium | `docs/05-classement.png` |
-| Administration | `docs/06-admin.png` |
+#### Catégories
+![Les 10 catégories](docs/02-categories.png)
 
-Une fois les fichiers ajoutés, remplace cette liste par les images :
+#### Écran de jeu — correction immédiate
+![Écran de jeu](docs/03-quiz.png)
 
-```
-![Accueil](docs/01-accueil.png)
+#### Résultat — score, graphique et récapitulatif
+![Résultat d'une partie](docs/04-resultat.png)
+
+#### Classement et podium
 ![Classement](docs/05-classement.png)
-```
+
+#### Administration
+![Espace administrateur](docs/06-admin.png)
 
 > 💡 Un recruteur regarde les images **avant** le code : c'est la première
 > chose qui donne envie de lire le reste.
