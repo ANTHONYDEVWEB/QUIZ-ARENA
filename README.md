@@ -4,8 +4,10 @@ Plateforme de quiz interactive : 10 catégories, 5 quiz par catégorie, 10 quest
 Authentification par pseudo et mot de passe haché, moteur de quiz chronométré et classement dynamique des joueurs.
 
 **Anthony PORTE** — Développeur web
-[GitHub](https://github.com/ANTHONYDWEME) · [LinkedIn](https://www.linkedin.com/) · contact@exemple.com
+[GitHub](https://github.com/ANTHONYDWEME) · [LinkedIn](https://www.linkedin.com/) · anthonyportedevelloper@gmail.com
 
+## 🎨 Maquettes
+Les maquettes sont dans Figma : **[Quiz Arena — Maquettes](https://www.figma.com/design/DRa6wB1gGMt2J9GhYW4JpZ/Quiz-Arena-%E2%80%94-Maquettes?)**
 ---
 
 ## Sommaire
